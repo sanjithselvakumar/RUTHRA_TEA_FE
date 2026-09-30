@@ -57,7 +57,7 @@ export default function Register() {
     setSubmitting(false);
 
     if (res.success) {
-      navigate('/profile', { replace: true });
+      navigate('/', { replace: true });
     } else {
       setError(res.message || 'Registration failed. Email may already be in use.');
     }

@@ -61,7 +61,7 @@ export default function Cart() {
             </Link>
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 380px', gap: '2.5rem', alignItems: 'start' }}>
+          <div className="cart-layout-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 380px', gap: '2.5rem', alignItems: 'start' }}>
             {/* Cart Items List */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: '1rem', borderBottom: '1px solid var(--color-border)' }}>
@@ -90,7 +90,7 @@ export default function Cart() {
               {cart.map((item) => (
                 <div
                   key={item.id}
-                  className="card"
+                  className="card cart-item-card"
                   style={{
                     display: 'grid',
                     gridTemplateColumns: '100px 1fr auto',

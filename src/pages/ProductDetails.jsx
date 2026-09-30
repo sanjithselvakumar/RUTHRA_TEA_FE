@@ -196,7 +196,7 @@ export default function ProductDetails() {
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginTop: '1.25rem' }}>
+              <div className="product-buy-buttons-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginTop: '1.25rem' }}>
                 <button
                   onClick={handleAddToCart}
                   className="btn btn-primary"

@@ -1,11 +1,23 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { useAuth } from './AuthContext';
 
 const CartContext = createContext(null);
 
 export const CartProvider = ({ children }) => {
+  const { user, isAuthenticated } = useAuth();
+
+  const getCartKey = (u) => {
+    if (!u) return null;
+    const identifier = u.id || u._id || u.email;
+    return identifier ? `ruthra_cart_${identifier}` : null;
+  };
+
+  const cartKey = getCartKey(user);
+
   const [cart, setCart] = useState(() => {
+    if (!isAuthenticated || !cartKey) return [];
     try {
-      const savedCart = localStorage.getItem('ruthra_cart');
+      const savedCart = localStorage.getItem(cartKey) || localStorage.getItem('ruthra_cart');
       return savedCart ? JSON.parse(savedCart) : [];
     } catch (e) {
       console.warn('Failed to parse cart from localStorage', e);
@@ -15,14 +27,31 @@ export const CartProvider = ({ children }) => {
 
   const [toastMessage, setToastMessage] = useState(null);
 
-  // Sync with localStorage on changes
+  // Sync with user session changes
   useEffect(() => {
-    try {
-      localStorage.setItem('ruthra_cart', JSON.stringify(cart));
-    } catch (e) {
-      console.warn('Failed to save cart to localStorage', e);
+    if (!isAuthenticated || !cartKey) {
+      setCart([]);
+      return;
     }
-  }, [cart]);
+    try {
+      const savedCart = localStorage.getItem(cartKey) || localStorage.getItem('ruthra_cart');
+      setCart(savedCart ? JSON.parse(savedCart) : []);
+    } catch (e) {
+      console.warn('Failed to load user cart', e);
+      setCart([]);
+    }
+  }, [isAuthenticated, cartKey]);
+
+  // Sync with localStorage on cart changes
+  useEffect(() => {
+    if (isAuthenticated && cartKey) {
+      try {
+        localStorage.setItem(cartKey, JSON.stringify(cart));
+      } catch (e) {
+        console.warn('Failed to save cart to localStorage', e);
+      }
+    }
+  }, [cart, isAuthenticated, cartKey]);
 
   // Show Toast
   const showToast = (message) => {

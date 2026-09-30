@@ -105,44 +105,46 @@ export default function Navbar() {
 
           {/* Top-Right User Menu & Cart Button (Desktop) */}
           <div className="navbar-cta-desktop" style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-            {/* Cart Button */}
-            <Link
-              to="/cart"
-              className="btn btn-outline"
-              style={{
-                position: 'relative',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                padding: '0.6rem 1.1rem',
-                fontSize: '0.9rem',
-                borderRadius: '50px',
-                borderColor: 'var(--color-primary)',
-                color: 'var(--color-primary)',
-                backgroundColor: 'transparent'
-              }}
-              title="View Shopping Cart"
-            >
-              <FaShoppingCart size={15} />
-              <span style={{ fontWeight: 600 }}>Cart</span>
-              {cartCount > 0 && (
-                <span
-                  style={{
-                    backgroundColor: 'var(--color-gold)',
-                    color: '#1A1800',
-                    fontSize: '0.75rem',
-                    fontWeight: 800,
-                    borderRadius: '50px',
-                    padding: '0.15rem 0.55rem',
-                    minWidth: '20px',
-                    textAlign: 'center',
-                    lineHeight: '1.2'
-                  }}
-                >
-                  {cartCount}
-                </span>
-              )}
-            </Link>
+            {/* Cart Button (Visible only when logged in) */}
+            {isAuthenticated && (
+              <Link
+                to="/cart"
+                className="btn btn-outline"
+                style={{
+                  position: 'relative',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  padding: '0.6rem 1.1rem',
+                  fontSize: '0.9rem',
+                  borderRadius: '50px',
+                  borderColor: 'var(--color-primary)',
+                  color: 'var(--color-primary)',
+                  backgroundColor: 'transparent'
+                }}
+                title="View Shopping Cart"
+              >
+                <FaShoppingCart size={15} />
+                <span style={{ fontWeight: 600 }}>Cart</span>
+                {cartCount > 0 && (
+                  <span
+                    style={{
+                      backgroundColor: 'var(--color-gold)',
+                      color: '#1A1800',
+                      fontSize: '0.75rem',
+                      fontWeight: 800,
+                      borderRadius: '50px',
+                      padding: '0.15rem 0.55rem',
+                      minWidth: '20px',
+                      textAlign: 'center',
+                      lineHeight: '1.2'
+                    }}
+                  >
+                    {cartCount}
+                  </span>
+                )}
+              </Link>
+            )}
 
             {/* Account Menu */}
             <div style={{ position: 'relative' }} ref={dropdownRef}>
@@ -275,38 +277,40 @@ export default function Navbar() {
 
           {/* Mobile Right Controls: Cart Icon & Hamburger */}
           <div style={{ display: 'none' }} className="mobile-right-controls">
-            <Link
-              to="/cart"
-              onClick={closeMobileMenu}
-              style={{
-                position: 'relative',
-                color: 'var(--color-primary)',
-                fontSize: '1.4rem',
-                display: 'flex',
-                alignItems: 'center',
-                padding: '0.4rem'
-              }}
-            >
-              <FaShoppingCart />
-              {cartCount > 0 && (
-                <span
-                  style={{
-                    position: 'absolute',
-                    top: '0px',
-                    right: '-4px',
-                    backgroundColor: 'var(--color-gold)',
-                    color: '#1A1800',
-                    fontSize: '0.65rem',
-                    fontWeight: 800,
-                    borderRadius: '50px',
-                    padding: '0.1rem 0.4rem',
-                    lineHeight: 1
-                  }}
-                >
-                  {cartCount}
-                </span>
-              )}
-            </Link>
+            {isAuthenticated && (
+              <Link
+                to="/cart"
+                onClick={closeMobileMenu}
+                style={{
+                  position: 'relative',
+                  color: 'var(--color-primary)',
+                  fontSize: '1.4rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  padding: '0.4rem'
+                }}
+              >
+                <FaShoppingCart />
+                {cartCount > 0 && (
+                  <span
+                    style={{
+                      position: 'absolute',
+                      top: '0px',
+                      right: '-4px',
+                      backgroundColor: 'var(--color-gold)',
+                      color: '#1A1800',
+                      fontSize: '0.65rem',
+                      fontWeight: 800,
+                      borderRadius: '50px',
+                      padding: '0.1rem 0.4rem',
+                      lineHeight: 1
+                    }}
+                  >
+                    {cartCount}
+                  </span>
+                )}
+              </Link>
+            )}
 
             <button
               className="mobile-menu-toggle"
@@ -376,18 +380,20 @@ export default function Navbar() {
               Products
             </NavLink>
           </li>
-          <li>
-            <NavLink to="/cart" className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`} onClick={closeMobileMenu}>
-              <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-                <span>Shopping Cart</span>
-                {cartCount > 0 && (
-                  <span className="badge badge-gold" style={{ fontSize: '0.75rem' }}>
-                    {cartCount} {cartCount === 1 ? 'item' : 'items'}
-                  </span>
-                )}
-              </span>
-            </NavLink>
-          </li>
+          {isAuthenticated && (
+            <li>
+              <NavLink to="/cart" className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`} onClick={closeMobileMenu}>
+                <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
+                  <span>Shopping Cart</span>
+                  {cartCount > 0 && (
+                    <span className="badge badge-gold" style={{ fontSize: '0.75rem' }}>
+                      {cartCount} {cartCount === 1 ? 'item' : 'items'}
+                    </span>
+                  )}
+                </span>
+              </NavLink>
+            </li>
+          )}
           {isAuthenticated && (
             <>
               <li>

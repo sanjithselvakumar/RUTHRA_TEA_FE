@@ -82,7 +82,7 @@ export default function Profile() {
           </div>
         )}
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '2rem', alignItems: 'start' }}>
+        <div className="profile-layout-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '2rem', alignItems: 'start' }}>
           {/* Left Column: Avatar & Summary Card */}
           <div style={{ backgroundColor: '#fff', padding: '2rem', borderRadius: '12px', border: '1px solid var(--color-border)', textAlign: 'center', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}>
             <div style={{

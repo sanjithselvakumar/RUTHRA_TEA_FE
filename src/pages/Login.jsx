@@ -30,7 +30,7 @@ export default function Login() {
     setSubmitting(false);
 
     if (res.success) {
-      navigate(from, { replace: true });
+      navigate('/', { replace: true });
     } else {
       setError(res.message || 'Invalid email or password.');
     }
